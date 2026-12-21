@@ -1,0 +1,722 @@
+[
+  {
+    "id": "correct",
+    "label": "Correct",
+    "text": "What is wrong?",
+    "group": "Improve what already exists"
+  },
+  {
+    "id": "repair",
+    "label": "Repair",
+    "text": "What is broken?",
+    "group": "Improve what already exists"
+  },
+  {
+    "id": "refine",
+    "label": "Refine",
+    "text": "Where would greater precision help?",
+    "group": "Improve what already exists"
+  },
+  {
+    "id": "optimise",
+    "label": "Optimise",
+    "text": "What could perform better?",
+    "group": "Improve what already exists"
+  },
+  {
+    "id": "strengthen",
+    "label": "Strengthen",
+    "text": "Which part is weakest?",
+    "group": "Improve what already exists"
+  },
+  {
+    "id": "complete",
+    "label": "Complete",
+    "text": "What is missing?",
+    "group": "Improve what already exists"
+  },
+  {
+    "id": "clarify",
+    "label": "Clarify",
+    "text": "What is hard to understand?",
+    "group": "Improve what already exists"
+  },
+  {
+    "id": "polish",
+    "label": "Polish",
+    "text": "What feels unfinished?",
+    "group": "Improve what already exists"
+  },
+  {
+    "id": "simplify",
+    "label": "Simplify",
+    "text": "What is unnecessarily complicated?",
+    "group": "Improve what already exists"
+  },
+  {
+    "id": "accelerate",
+    "label": "Accelerate",
+    "text": "What could happen faster?",
+    "group": "Improve what already exists"
+  },
+  {
+    "id": "stabilise",
+    "label": "Stabilise",
+    "text": "What is unreliable?",
+    "group": "Improve what already exists"
+  },
+  {
+    "id": "harmonise",
+    "label": "Harmonise",
+    "text": "Which parts disagree?",
+    "group": "Improve what already exists"
+  },
+  {
+    "id": "add",
+    "label": "Add",
+    "text": "What would be worth including?",
+    "group": "Change the composition"
+  },
+  {
+    "id": "subtract",
+    "label": "Subtract",
+    "text": "What would improve if removed?",
+    "group": "Change the composition"
+  },
+  {
+    "id": "substitute",
+    "label": "Substitute",
+    "text": "What could work better in its place?",
+    "group": "Change the composition"
+  },
+  {
+    "id": "combine",
+    "label": "Combine",
+    "text": "What belongs together?",
+    "group": "Change the composition"
+  },
+  {
+    "id": "separate",
+    "label": "Separate",
+    "text": "What should work independently?",
+    "group": "Change the composition"
+  },
+  {
+    "id": "rearrange",
+    "label": "Rearrange",
+    "text": "Would a different order help?",
+    "group": "Change the composition"
+  },
+  {
+    "id": "duplicate",
+    "label": "Duplicate",
+    "text": "Where would repetition help?",
+    "group": "Change the composition"
+  },
+  {
+    "id": "compress",
+    "label": "Compress",
+    "text": "Can we achieve the same result with less?",
+    "group": "Change the composition"
+  },
+  {
+    "id": "expand",
+    "label": "Expand",
+    "text": "What deserves more space?",
+    "group": "Change the composition"
+  },
+  {
+    "id": "modularise",
+    "label": "Modularise",
+    "text": "Which parts should be interchangeable?",
+    "group": "Change the composition"
+  },
+  {
+    "id": "integrate",
+    "label": "Integrate",
+    "text": "Which parts should work together seamlessly?",
+    "group": "Change the composition"
+  },
+  {
+    "id": "redistribute",
+    "label": "Redistribute",
+    "text": "Where would existing resources do more good?",
+    "group": "Change the composition"
+  },
+  {
+    "id": "redesign",
+    "label": "Redesign",
+    "text": "How would we design it today?",
+    "group": "Change the design"
+  },
+  {
+    "id": "rebuild",
+    "label": "Rebuild",
+    "text": "Starting from scratch, what would we keep?",
+    "group": "Change the design"
+  },
+  {
+    "id": "invert",
+    "label": "Invert",
+    "text": "What if we did the opposite?",
+    "group": "Change the design"
+  },
+  {
+    "id": "reframe",
+    "label": "Reframe",
+    "text": "What other problem could we be solving?",
+    "group": "Change the design"
+  },
+  {
+    "id": "abstract",
+    "label": "Abstract",
+    "text": "What general principle explains this case?",
+    "group": "Change the design"
+  },
+  {
+    "id": "specialise",
+    "label": "Specialise",
+    "text": "Could it serve a narrower purpose exceptionally well?",
+    "group": "Change the design"
+  },
+  {
+    "id": "generalise",
+    "label": "Generalise",
+    "text": "Could it solve a broader class of problems?",
+    "group": "Change the design"
+  },
+  {
+    "id": "change-scale",
+    "label": "Change scale",
+    "text": "What changes at ten times or one tenth the scale?",
+    "group": "Change the design"
+  },
+  {
+    "id": "change-representation",
+    "label": "Change representation",
+    "text": "Would another format reveal a solution?",
+    "group": "Change the design"
+  },
+  {
+    "id": "change-architecture",
+    "label": "Change architecture",
+    "text": "Which structural choice limits us?",
+    "group": "Change the design"
+  },
+  {
+    "id": "change-mechanism",
+    "label": "Change mechanism",
+    "text": "What other mechanism could produce the same result?",
+    "group": "Change the design"
+  },
+  {
+    "id": "eliminate",
+    "label": "Eliminate",
+    "text": "Can we remove the need for it altogether?",
+    "group": "Change the design"
+  },
+  {
+    "id": "benchmark",
+    "label": "Benchmark",
+    "text": "What does excellent performance look like?",
+    "group": "Learn from elsewhere"
+  },
+  {
+    "id": "search-best-practice",
+    "label": "Search best practice",
+    "text": "How do experienced practitioners handle this under similar constraints?",
+    "group": "Learn from elsewhere"
+  },
+  {
+    "id": "study-the-frontier",
+    "label": "Study the frontier",
+    "text": "Which emerging approaches might change the answer?",
+    "group": "Learn from elsewhere"
+  },
+  {
+    "id": "study-failures",
+    "label": "Study failures",
+    "text": "How have others failed?",
+    "group": "Learn from elsewhere"
+  },
+  {
+    "id": "borrow",
+    "label": "Borrow",
+    "text": "Which existing solution could we adopt?",
+    "group": "Learn from elsewhere"
+  },
+  {
+    "id": "hybridise",
+    "label": "Hybridise",
+    "text": "Which approaches complement each other?",
+    "group": "Learn from elsewhere"
+  },
+  {
+    "id": "transfer",
+    "label": "Transfer",
+    "text": "How does another discipline solve an analogous problem?",
+    "group": "Learn from elsewhere"
+  },
+  {
+    "id": "biomimic",
+    "label": "Biomimic",
+    "text": "What mechanism in nature solves a similar problem?",
+    "group": "Learn from elsewhere"
+  },
+  {
+    "id": "historicise",
+    "label": "Historicise",
+    "text": "Which forgotten solution deserves another look?",
+    "group": "Learn from elsewhere"
+  },
+  {
+    "id": "consult",
+    "label": "Consult",
+    "text": "What would an expert notice?",
+    "group": "Learn from elsewhere"
+  },
+  {
+    "id": "observe",
+    "label": "Observe",
+    "text": "How do people actually use it?",
+    "group": "Learn from elsewhere"
+  },
+  {
+    "id": "investigate-outliers",
+    "label": "Investigate outliers",
+    "text": "Who achieves exceptional results under similar constraints?",
+    "group": "Learn from elsewhere"
+  },
+  {
+    "id": "critique",
+    "label": "Critique",
+    "text": "What are its substantive weaknesses?",
+    "group": "Attack the proposal"
+  },
+  {
+    "id": "adversarially-critique",
+    "label": "Adversarially critique",
+    "text": "How would a determined opponent dismantle the case?",
+    "group": "Attack the proposal"
+  },
+  {
+    "id": "red-team",
+    "label": "Red-team",
+    "text": "How could someone exploit it?",
+    "group": "Attack the proposal"
+  },
+  {
+    "id": "falsify",
+    "label": "Falsify",
+    "text": "What observation would disprove the claim?",
+    "group": "Attack the proposal"
+  },
+  {
+    "id": "stress-test",
+    "label": "Stress-test",
+    "text": "Under what conditions does it break?",
+    "group": "Attack the proposal"
+  },
+  {
+    "id": "conduct-a-premortem",
+    "label": "Conduct a premortem",
+    "text": "Imagine it failed spectacularly. Why?",
+    "group": "Attack the proposal"
+  },
+  {
+    "id": "find-counterexamples",
+    "label": "Find counterexamples",
+    "text": "Where does the claim cease to hold?",
+    "group": "Attack the proposal"
+  },
+  {
+    "id": "audit-assumptions",
+    "label": "Audit assumptions",
+    "text": "What must be true for this to work?",
+    "group": "Attack the proposal"
+  },
+  {
+    "id": "audit-logic",
+    "label": "Audit logic",
+    "text": "Does the conclusion follow?",
+    "group": "Attack the proposal"
+  },
+  {
+    "id": "audit-evidence",
+    "label": "Audit evidence",
+    "text": "Which claims lack adequate support?",
+    "group": "Attack the proposal"
+  },
+  {
+    "id": "examine-edge-cases",
+    "label": "Examine edge cases",
+    "text": "What happens outside normal conditions?",
+    "group": "Attack the proposal"
+  },
+  {
+    "id": "steelman-alternatives",
+    "label": "Steelman alternatives",
+    "text": "What is the strongest case for a competing solution?",
+    "group": "Attack the proposal"
+  },
+  {
+    "id": "humanise",
+    "label": "Humanise",
+    "text": "Where does the design fight human behaviour?",
+    "group": "Improve the experience"
+  },
+  {
+    "id": "personalise",
+    "label": "Personalise",
+    "text": "How could it adapt to the individual?",
+    "group": "Improve the experience"
+  },
+  {
+    "id": "democratise",
+    "label": "Democratise",
+    "text": "Who lacks access?",
+    "group": "Improve the experience"
+  },
+  {
+    "id": "make-intuitive",
+    "label": "Make intuitive",
+    "text": "What requires unnecessary explanation?",
+    "group": "Improve the experience"
+  },
+  {
+    "id": "reduce-friction",
+    "label": "Reduce friction",
+    "text": "Where do people struggle?",
+    "group": "Improve the experience"
+  },
+  {
+    "id": "increase-agency",
+    "label": "Increase agency",
+    "text": "Where would meaningful control help users?",
+    "group": "Improve the experience"
+  },
+  {
+    "id": "improve-aesthetics",
+    "label": "Improve aesthetics",
+    "text": "How could it become more beautiful?",
+    "group": "Improve the experience"
+  },
+  {
+    "id": "increase-delight",
+    "label": "Increase delight",
+    "text": "Where could it pleasantly surprise someone?",
+    "group": "Improve the experience"
+  },
+  {
+    "id": "build-trust",
+    "label": "Build trust",
+    "text": "What would make it more credible?",
+    "group": "Improve the experience"
+  },
+  {
+    "id": "increase-transparency",
+    "label": "Increase transparency",
+    "text": "What should be visible or explainable?",
+    "group": "Improve the experience"
+  },
+  {
+    "id": "improve-accessibility",
+    "label": "Improve accessibility",
+    "text": "What barriers could we remove?",
+    "group": "Improve the experience"
+  },
+  {
+    "id": "increase-meaning",
+    "label": "Increase meaning",
+    "text": "Why should anyone care?",
+    "group": "Improve the experience"
+  },
+  {
+    "id": "identify-bottlenecks",
+    "label": "Identify bottlenecks",
+    "text": "What limits overall performance?",
+    "group": "Improve the surrounding system"
+  },
+  {
+    "id": "find-leverage-points",
+    "label": "Find leverage points",
+    "text": "Where could a small change have a large effect?",
+    "group": "Improve the surrounding system"
+  },
+  {
+    "id": "align-incentives",
+    "label": "Align incentives",
+    "text": "What behaviour does it reward?",
+    "group": "Improve the surrounding system"
+  },
+  {
+    "id": "improve-feedback",
+    "label": "Improve feedback",
+    "text": "How could it detect and correct errors sooner?",
+    "group": "Improve the surrounding system"
+  },
+  {
+    "id": "remove-dependencies",
+    "label": "Remove dependencies",
+    "text": "What does it rely on unnecessarily?",
+    "group": "Improve the surrounding system"
+  },
+  {
+    "id": "improve-interoperability",
+    "label": "Improve interoperability",
+    "text": "What else should it work with?",
+    "group": "Improve the surrounding system"
+  },
+  {
+    "id": "address-root-causes",
+    "label": "Address root causes",
+    "text": "What generates the recurring problem?",
+    "group": "Improve the surrounding system"
+  },
+  {
+    "id": "examine-externalities",
+    "label": "Examine externalities",
+    "text": "Who pays for the benefits others receive?",
+    "group": "Improve the surrounding system"
+  },
+  {
+    "id": "examine-second-order-effects",
+    "label": "Examine second-order effects",
+    "text": "What happens after it succeeds?",
+    "group": "Improve the surrounding system"
+  },
+  {
+    "id": "improve-resilience",
+    "label": "Improve resilience",
+    "text": "How does it recover from disruption?",
+    "group": "Improve the surrounding system"
+  },
+  {
+    "id": "increase-adaptability",
+    "label": "Increase adaptability",
+    "text": "How could it respond to changing conditions?",
+    "group": "Improve the surrounding system"
+  },
+  {
+    "id": "improve-sustainability",
+    "label": "Improve sustainability",
+    "text": "What would let it continue indefinitely?",
+    "group": "Improve the surrounding system"
+  },
+  {
+    "id": "experiment",
+    "label": "Experiment",
+    "text": "What can we test?",
+    "group": "Improve through discovery"
+  },
+  {
+    "id": "prototype",
+    "label": "Prototype",
+    "text": "What could we learn by building a small version?",
+    "group": "Improve through discovery"
+  },
+  {
+    "id": "simulate",
+    "label": "Simulate",
+    "text": "What could we explore computationally?",
+    "group": "Improve through discovery"
+  },
+  {
+    "id": "measure",
+    "label": "Measure",
+    "text": "What are we guessing?",
+    "group": "Improve through discovery"
+  },
+  {
+    "id": "compare",
+    "label": "Compare",
+    "text": "Which alternative performs better under the same conditions?",
+    "group": "Improve through discovery"
+  },
+  {
+    "id": "iterate",
+    "label": "Iterate",
+    "text": "What did the previous version teach us?",
+    "group": "Improve through discovery"
+  },
+  {
+    "id": "explore",
+    "label": "Explore",
+    "text": "Which possible solutions remain untouched?",
+    "group": "Improve through discovery"
+  },
+  {
+    "id": "mutate",
+    "label": "Mutate",
+    "text": "What if we introduced unexpected variations?",
+    "group": "Improve through discovery"
+  },
+  {
+    "id": "evolve",
+    "label": "Evolve",
+    "text": "Can we generate, select and recombine alternatives?",
+    "group": "Improve through discovery"
+  },
+  {
+    "id": "introduce-constraints",
+    "label": "Introduce constraints",
+    "text": "What creative solutions emerge under restrictions?",
+    "group": "Improve through discovery"
+  },
+  {
+    "id": "remove-constraints",
+    "label": "Remove constraints",
+    "text": "Which limitations are imaginary?",
+    "group": "Improve through discovery"
+  },
+  {
+    "id": "pursue-anomalies",
+    "label": "Pursue anomalies",
+    "text": "Which surprising observation might reveal something important?",
+    "group": "Improve through discovery"
+  },
+  {
+    "id": "question-the-objective",
+    "label": "Question the objective",
+    "text": "Are we improving the right thing?",
+    "group": "Challenge the meaning of better"
+  },
+  {
+    "id": "question-the-metric",
+    "label": "Question the metric",
+    "text": "Does the measure represent what we value?",
+    "group": "Challenge the meaning of better"
+  },
+  {
+    "id": "question-the-category",
+    "label": "Question the category",
+    "text": "Have we classified this incorrectly?",
+    "group": "Challenge the meaning of better"
+  },
+  {
+    "id": "deconstruct",
+    "label": "Deconstruct",
+    "text": "What hidden oppositions structure our thinking?",
+    "group": "Challenge the meaning of better"
+  },
+  {
+    "id": "genealogise",
+    "label": "Genealogise",
+    "text": "How did this approach become accepted?",
+    "group": "Challenge the meaning of better"
+  },
+  {
+    "id": "examine-power",
+    "label": "Examine power",
+    "text": "Who gets to define improvement?",
+    "group": "Challenge the meaning of better"
+  },
+  {
+    "id": "examine-exclusion",
+    "label": "Examine exclusion",
+    "text": "Whose perspective is absent?",
+    "group": "Challenge the meaning of better"
+  },
+  {
+    "id": "expose-contradictions",
+    "label": "Expose contradictions",
+    "text": "Which demands are incompatible?",
+    "group": "Challenge the meaning of better"
+  },
+  {
+    "id": "synthesise",
+    "label": "Synthesise",
+    "text": "Can the contradiction generate a new solution?",
+    "group": "Challenge the meaning of better"
+  },
+  {
+    "id": "reconsider-values",
+    "label": "Reconsider values",
+    "text": "What else should we prioritise?",
+    "group": "Challenge the meaning of better"
+  },
+  {
+    "id": "imagine-alternatives",
+    "label": "Imagine alternatives",
+    "text": "What possibilities does the framing exclude?",
+    "group": "Challenge the meaning of better"
+  },
+  {
+    "id": "transcend",
+    "label": "Transcend",
+    "text": "What would make the original problem obsolete?",
+    "group": "Challenge the meaning of better"
+  },
+  {
+    "id": "define-success",
+    "label": "Define success",
+    "text": "How will we know it is better?",
+    "group": "Improve the process of improvement"
+  },
+  {
+    "id": "establish-a-baseline",
+    "label": "Establish a baseline",
+    "text": "Better than what?",
+    "group": "Improve the process of improvement"
+  },
+  {
+    "id": "develop-a-rubric",
+    "label": "Develop a rubric",
+    "text": "Which dimensions constitute quality?",
+    "group": "Improve the process of improvement"
+  },
+  {
+    "id": "create-a-verifier",
+    "label": "Create a verifier",
+    "text": "How can we independently check the result?",
+    "group": "Improve the process of improvement"
+  },
+  {
+    "id": "calibrate",
+    "label": "Calibrate",
+    "text": "How accurate are our judgements?",
+    "group": "Improve the process of improvement"
+  },
+  {
+    "id": "automate-evaluation",
+    "label": "Automate evaluation",
+    "text": "Can feedback become cheaper and faster?",
+    "group": "Improve the process of improvement"
+  },
+  {
+    "id": "diversify-evaluation",
+    "label": "Diversify evaluation",
+    "text": "Do different evaluators reveal different weaknesses?",
+    "group": "Improve the process of improvement"
+  },
+  {
+    "id": "prioritise",
+    "label": "Prioritise",
+    "text": "Which improvement matters most?",
+    "group": "Improve the process of improvement"
+  },
+  {
+    "id": "analyse-trade-offs",
+    "label": "Analyse trade-offs",
+    "text": "What are we sacrificing?",
+    "group": "Improve the process of improvement"
+  },
+  {
+    "id": "detect-regressions",
+    "label": "Detect regressions",
+    "text": "What did we inadvertently make worse?",
+    "group": "Improve the process of improvement"
+  },
+  {
+    "id": "improve-the-method",
+    "label": "Improve the method",
+    "text": "How could we generate stronger improvements?",
+    "group": "Improve the process of improvement"
+  },
+  {
+    "id": "establish-stopping-criteria",
+    "label": "Establish stopping criteria",
+    "text": "When does further improvement cease to be worthwhile?",
+    "group": "Improve the process of improvement"
+  }
+]

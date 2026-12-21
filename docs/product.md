@@ -1,0 +1,65 @@
+# Product decisions and roadmap
+
+## What the project is testing
+
+Can an explicit thinking method change a decision, a creative choice or the evidence someone seeks, at acceptable cost? The smallest useful unit is an instruction with a recognisable output and a way to tell when it failed. The strongest part of [Angles v5](Angles-v5-Quick-Actions.md) is the insistence that two methods should still be distinguishable with the labels removed.
+
+## Where v5 needs revision
+
+| Tension | Decision and cost |
+|---|---|
+| The fastest actions appear only after someone builds a team. | Start on Quick actions. Keep the session builder one tab away. This risks hiding the richer workflow. Measure whether newcomers can find it. |
+| One-click copy conflicts with reviewing the exact text first. | Separate the copy icon from the editable title. Default to supplied material or a search plan. The explicit search option changes only the action being edited. |
+| The master prompt requests ten routes and a search, even when a small edit or no change would be best. | Offer a short revision prompt and an optional operation, quality and check. Keep the master as a comparison arm. A combination can be grammatical yet useless. |
+| A fixed score can force precision and erase a rights objection. | Keep the original matrix in the archive. Allow missing weights and scores in a panel. Preserve unresolved obligations. |
+| The Steelman normally defends the opposing position. Dialectic needs the opening thesis defended. | Use a distinct assignment for each phase. The next method reads the earlier report. Never imply independence. |
+| Auto, Strict, task counts and imports assume host capabilities and old data. | Use one assistant and disclose simulation. No old saved files or historical implementation were present. Defer import until real fixtures exist. |
+| “Reviewed” can mean faithful attribution, successful execution or demonstrated benefit. | Label this subset pilot. Keep those three judgements separate. A passing build establishes none of them. |
+
+The original seven actions remain available. Four additional shortcuts cover revision, omissions, premise testing and alternative mechanisms. The counterargument lives in “Try to break this”. Test whether its failure scenario and the premise audit lead to distinct work before retaining both. A simpler alternative is a static page of copyable examples. Prefer that for tasks where customisation adds effort without a better result.
+
+## Information architecture
+
+1. **Quick actions** opens with a searchable collection. Copy the default instruction or open a focused editor. No brief is attached.
+2. **Deep thinking** starts with a shared brief and three questions. A Council collects different readings before synthesis. Dialectic fixes the order. Browse lets the user construct a Council or work solo. Wild cards are drawn locally and held until removed or redrawn. Moving to Dialectic requires resolving a draw.
+3. **Review and export** stays beside the builder on desktop and follows it on narrow screens. Inspect the assignment, limits and closest alternative. Add a revision, reading notes where available or a follow-up appendix. The edited preview is the export. Changed settings require resolving any stale edits.
+
+The libraries are building blocks behind these tasks. An angle directs attention. An operation changes the work. A quality states the direction. A verifier specifies an observable check. A strategy sequences them. For example, trace one field record with 68, substitute a separate observation, prioritise evidential accuracy and test known faults alongside harmless gaps. The verifier proposes a test. Execution and judgement remain external.
+
+## Technical boundary
+
+Versioned source files are the current record. JSON holds the content. The TypeScript core checks IDs, fields, references, session constraints and ordered roles. Draws use rejection sampling. A session consumes a resolved draw, so editing the brief never redraws it. The DOM layer holds ephemeral state. Bun bundles one local HTML file. There are no runtime packages or remote fonts.
+
+Keep the archived source separate from pilot content. The five collections have library-local string IDs. A future export should include library, ID, revision, draw snapshot and evidence policy. Require explicit consent before including private text. A programmatic consumer can already import the pure composition functions or read the JSON. Wait for a second consumer before fixing a public API.
+
+## Research informing the design
+
+- [Fabric](https://github.com/danielmiessler/Fabric) packages reusable prompts as modular patterns. Borrow the portability and named tasks. Make the expected output and limit inspectable.
+- [Harvard Project Zero’s Thinking Routines](https://pz.harvard.edu/thinking-routines) offers discovery by thinking category and subject. Lead with a question and keep author search secondary.
+- [Promptfoo test cases](https://www.promptfoo.dev/docs/configuration/test-cases/) separate inputs and assertions. Keep test material apart from the answer key. A string match cannot judge a change of mind.
+- [W3C on reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) motivates the 320 CSS pixel check. [MDN on clipboard access](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText) explains secure context requirements and denial. Preserve a manual selection path.
+
+These precedents inform design choices. They provide no direct evidence of Metamethods' effectiveness.
+
+## Roadmap and evaluation
+
+1. **Verify the handoff.** Test real browsers, phone copy and paste, zoom, keyboard navigation, Unicode download parity and denied permissions. Compare the same PV brief in Council and Dialectic. Look for a traceable dependency versus a changed starting rule or a justified refusal to reframe. Run §5B separately with retrieval disabled. Fail a claim of three independent replications. Try the combined export and verify that follow-ups wait for a key.
+2. **Test usefulness before expanding.** Compare a user's ordinary follow-up, a chosen operation and quality, and the master prompt on writing, software and a research claim. Include the original. Preselect a check, fix the model and budget, randomise presentation and record ties, regressions, time and unsupported claims. For the Council substitution use §7 separately. A 05/08/55 versus 05/68/55 result applies only to that change. Report paired counts and avoid generalising the pilot thresholds.
+3. **Review gaps.** Prioritise evidence overlap, implied diagnoses and missing categories (86, 88, 89). The current examples concentrate on institutional decisions. Try a musical arrangement where a rest matters, a mathematical conjecture with a counterexample and a maintenance handover where practical knowledge resists a checklist. Seek practitioners' criticism before attaching traditions to prompts. Keep live participation and community authority outside simulated panels.
+4. **Make improvement reproducible.** Store versioned public fixtures, method revisions, negative cases and reviewer disagreements separately from private sessions. Recheck a changed verifier against unseen cases and human reasons. Benchmark selection only after simple baselines work. Reserve held-out tasks to detect optimisation for the rubric.
+
+## First implementation check
+
+The proposal that a card could serve as both preview and instant copy led to two separate controls. The DOM test checks that the editor can request research while the default stays a plan. A search test caught the loss of “best practices” after shortening the card description. Restoring those words repaired discovery. Visual inspection of static renderings caught a clipped curve in the header. The illustration now fits its view box.
+
+The local checks cover type safety, template integrity, generated text, simulated clicks, clipboard denial and download contents. Browser launches and local port binding failed in the development sandbox. Static renderings used the executed DOM and print-engine adaptations for viewport widths and SVG styling. Actual browser layout, assistive technology, host responses, phone handoff and blind review remain unverified.
+
+## Handoff follow-up · 21 December 2026
+
+After `bun run check`, run `python3 tests/handoff.py` with Python Playwright and its Chromium binary installed. Add `--screenshots /path/to/folder` for full-page views. This optional development check opens the built file directly. It adds no browser dependencies to the app.
+
+Headless Chromium 156.0.8078.4 with Playwright 1.64.0 passed at 320 and 1440 CSS pixels wide by 760 high. Both Quick actions and the PV Dialectic layout were visually inspected. The narrow preview follows the controls and requires scrolling. The test checked dialog focus and return, keyboard activation, the PV pattern switch, appendix wait text, browser-denied clipboard access in both editors, selection of the fallback text and exact UTF-8 download bytes. A 20,000-character unbroken input and Unicode edits survived a team change. Both exports were blocked until the draft was explicitly kept. Only the initial document request was observed and the URL stayed fixed. The first test harness run failed before opening the page because Playwright could not wrap a built-in listener. A Python callback resolved it.
+
+Successful clipboard writes are still simulated in jsdom. Physical phone transfer, real clipboard paste, browser zoom, assistive technology and other engines remain open. Seeing the wait instruction does not establish that an assistant obeys it. No fresh host trials or human comparisons have been scored.
+
+The [Council rehearsal](pilot.md) uses three fictional decisions including a case where extra analysis could waste time. The automated comparison checks for accidental changes outside the second assignment. Case materials and the evaluator key stay outside the app. Keep the catalogue unchanged pending evidence.

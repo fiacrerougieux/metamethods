@@ -1,0 +1,14 @@
+{
+  "name": "metamethods",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun build.ts",
+    "dev": "bun build.ts && python3 -m http.server 4173 --bind 127.0.0.1 --directory dist",
+    "check": "tsc --noEmit && bun test && bun run build && node tests/browser.cjs"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "jsdom": "26.1.0"
+  }
+}

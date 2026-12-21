@@ -1,0 +1,5 @@
+[
+ {"id":"risk","label":"What could derail this plan?","pattern":"Council","ids":["05","68","55"]},
+ {"id":"choices","label":"Are these really my only choices?","pattern":"Dialectic","ids":["13","66","61"]},
+ {"id":"burden","label":"Who pays for this decision?","pattern":"Council","ids":["08","67","77"]}
+]

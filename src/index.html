@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Discover and combine thinking methods into portable Markdown prompts for AI."
+    />
+    <title>Metamethods</title>
+    <!--styles-->
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <div class="brand">
+          <svg id="mark" viewBox="0 0 40 40" aria-hidden="true"></svg
+          >Metamethods
+        </div>
+        <button id="help"><span>?</span>How it works</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="hero">
+        <h1>Methods for making<br />things <em>better.</em></h1>
+        <p>Including the methods themselves.</p>
+        <svg id="art" viewBox="0 0 500 260" aria-hidden="true"></svg>
+      </section>
+      <nav>
+        <button id="quick" aria-pressed="true">Quick actions</button
+        ><button id="deep" aria-pressed="false">Deep thinking</button>
+        <label class="search"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10" cy="10" r="7" />
+            <path d="M15 15l6 6" /></svg
+          ><input
+            type="search"
+            aria-label="Search actions"
+            placeholder="Search actions"
+            id="filter"
+        /></label>
+      </nav>
+      <section id="home">
+        <p class="intro">
+          Copy a prompt and paste it into your AI chat. Select a title to
+          preview or edit.
+        </p>
+        <div id="grid"></div>
+      </section>
+      <section id="builder" hidden>
+        <div>
+          <div class="row">
+            <label for="brief">Your brief</label
+            ><button class="link" id="example">Try the PV example</button>
+          </div>
+          <textarea
+            id="brief"
+            autocomplete="off"
+            rows="4"
+            placeholder="What are you working on? Include your goal, options and constraints."
+          ></textarea>
+          <h2>Choose a starting question</h2>
+          <div id="starters"></div>
+          <div class="row">
+            <h2 id="pattern"></h2>
+            <button class="link" id="browse">Browse methods +</button>
+          </div>
+          <div id="team"></div>
+          <div id="draw"></div>
+          <details id="rev">
+            <summary>Add a revision and a check</summary>
+            <label>Operation<select id="operation"></select></label>
+            <label>Quality<select id="quality"></select></label>
+            <label>Verifier<select id="verifier"></select></label>
+          </details>
+          <label class="option" id="line"
+            ><input type="checkbox" id="notes" />Include reading notes</label
+          >
+          <label class="option"
+            ><input type="checkbox" id="keys" />Include /find, /break and /test
+            follow-ups</label
+          >
+        </div>
+        <div class="preview">
+          <div class="row">
+            <label for="preview">Markdown prompt</label
+            ><small id="count"></small>
+          </div>
+          <p id="warning" hidden>
+            Settings changed. Your edited draft is preserved.
+            <button class="link" id="refresh">Use new prompt</button>
+            <button class="link" id="keep">Keep my draft</button>
+          </p>
+          <textarea
+            id="preview"
+            autocomplete="off"
+            placeholder="Enter a brief to generate your editable prompt."
+          ></textarea>
+          <div class="buttons">
+            <button class="solid" id="copy">Copy session</button
+            ><button class="outline" id="download">Download .md</button>
+          </div>
+          <p>
+            Only this text is exported, including your brief. Drafts stay in
+            this tab until you reload or close it.
+          </p>
+        </div>
+      </section>
+    </main>
+    <dialog aria-labelledby="title">
+      <div class="row">
+        <h2 id="title"></h2>
+        <button id="close" aria-label="Close">×</button>
+      </div>
+      <div id="inside"></div>
+      <div role="status"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <!--app-->
+  </body>
+</html>

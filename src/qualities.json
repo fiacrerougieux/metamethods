@@ -1,0 +1,82 @@
+[
+  {
+    "id": "epistemic",
+    "label": "Epistemic",
+    "text": "Truer, more accurate, better supported"
+  },
+  {
+    "id": "functional",
+    "label": "Functional",
+    "text": "More effective or capable"
+  },
+  {
+    "id": "economic",
+    "label": "Economic",
+    "text": "Cheaper or more efficient"
+  },
+  {
+    "id": "temporal",
+    "label": "Temporal",
+    "text": "Faster or longer lasting"
+  },
+  {
+    "id": "structural",
+    "label": "Structural",
+    "text": "Simpler or more coherent"
+  },
+  {
+    "id": "aesthetic",
+    "label": "Aesthetic",
+    "text": "More beautiful or elegant"
+  },
+  {
+    "id": "experiential",
+    "label": "Experiential",
+    "text": "More enjoyable or intuitive"
+  },
+  {
+    "id": "ethical",
+    "label": "Ethical",
+    "text": "Fairer or less harmful"
+  },
+  {
+    "id": "social",
+    "label": "Social",
+    "text": "More inclusive or collaborative"
+  },
+  {
+    "id": "strategic",
+    "label": "Strategic",
+    "text": "Better positioned to achieve a goal"
+  },
+  {
+    "id": "creative",
+    "label": "Creative",
+    "text": "More original or surprising"
+  },
+  {
+    "id": "scientific",
+    "label": "Scientific",
+    "text": "More explanatory or predictive"
+  },
+  {
+    "id": "engineering",
+    "label": "Engineering",
+    "text": "More robust or maintainable"
+  },
+  {
+    "id": "ecological",
+    "label": "Ecological",
+    "text": "More sustainable or less wasteful"
+  },
+  {
+    "id": "adaptive",
+    "label": "Adaptive",
+    "text": "Easier to adapt or evolve"
+  },
+  {
+    "id": "generative",
+    "label": "Generative",
+    "text": "Opens more possibilities"
+  }
+]

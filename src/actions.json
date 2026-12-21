@@ -1,0 +1,79 @@
+[
+  {
+    "id": "better",
+    "label": "Make this better",
+    "hint": "Revise the work and check what improved.",
+    "prompt": "Define better for the people affected. Preserve what works. Make the highest-impact revision you can, show the revised version and compare it with the original. Check for regressions. Separate observed changes from predictions and tell me when to stop.",
+    "starter": false
+  },
+  {
+    "id": "break",
+    "label": "Try to break this",
+    "hint": "Make the strongest case against a plan.",
+    "prompt": "Give me the strongest case against this plan or conclusion. Identify the assumption that would do the most damage if wrong. Show how it could fail here, what evidence would settle the objection, and whether to revise the plan or proceed. Separate plausible objections from documented flaws. Skip minor objections.",
+    "starter": true
+  },
+  {
+    "id": "find",
+    "label": "Find what works",
+    "hint": "Plan a search for best practices or request one.",
+    "prompt": "Search for what has worked in situations comparable to this one. Separate official guidance, measured outcomes and common practice. Link to the strongest sources, note where they disagree, and tell me what transfers to my situation and what does not. If you cannot search or find comparable evidence, say so and give me a targeted search plan. Do not send private details or search beyond the source permissions already given.",
+    "starter": true
+  },
+  {
+    "id": "gap",
+    "label": "What’s missing?",
+    "hint": "Spot a consequential gap or blind spot.",
+    "prompt": "Identify one missing perspective, piece of evidence or constraint that could change the conclusion. Point to the gap in the work, show the decision it affects and suggest how to fill it. Do not invent testimony. If nothing consequential is missing, say so.",
+    "starter": false
+  },
+  {
+    "id": "assume",
+    "label": "Challenge assumptions",
+    "hint": "Uncover the premise doing the most work.",
+    "prompt": "List the implicit premises behind the conclusion. Rank them by the damage if false. For the most consequential uncertain premise, give a counterexample and an observation that would test it. Say what survives if it fails.",
+    "starter": false
+  },
+  {
+    "id": "alternate",
+    "label": "Find another way",
+    "hint": "Explore a fundamentally different approach.",
+    "prompt": "Keep the intended outcome and real constraints. Identify the mechanism this approach relies on, then design a way to reach the outcome without it. Show what changes in practice, what we lose and a fair test against the original.",
+    "starter": false
+  },
+  {
+    "id": "test",
+    "label": "What’s the cheapest test?",
+    "hint": "Design a small test to settle a choice.",
+    "prompt": "Identify the two leading explanations or options, then design the smallest feasible test that separates them. State what each predicts, what you would measure and what result would change the decision. If a constraint makes the test infeasible, say what evidence to collect instead.",
+    "starter": true
+  },
+  {
+    "id": "claim",
+    "label": "Check the claim that matters",
+    "hint": "Trace the pivotal claim to its source.",
+    "prompt": "Pick the factual claim on which this conclusion most depends. Trace it to the original source. Check whether the source supports the actual wording, population and scope. If the source is missing or cannot be opened, mark the claim unverified and say what would verify it.",
+    "starter": false
+  },
+  {
+    "id": "solve",
+    "label": "What are we solving?",
+    "hint": "Examine the diagnosis behind a solution.",
+    "prompt": "Start from the proposed fix. What diagnosis does it assume? Give one credible alternative diagnosis that would change the intervention. State one observation that would distinguish them; do not treat either diagnosis as established.",
+    "starter": false
+  },
+  {
+    "id": "flip",
+    "label": "What would flip the decision?",
+    "hint": "Find the threshold that changes the answer.",
+    "prompt": "Name the smallest plausible change in a key assumption that would make another option preferable. Estimate the threshold if the evidence allows, and say whether it is plausible. If the options cannot be compared numerically, specify a concrete observation that would reverse the choice.",
+    "starter": false
+  },
+  {
+    "id": "cut",
+    "label": "What can I cut?",
+    "hint": "Remove work while preserving the outcome.",
+    "prompt": "Identify one thing I can remove, defer or do manually without sacrificing the outcome that matters most. Say what I would give up and what to watch for so I know if I cut too far.",
+    "starter": false
+  }
+]
