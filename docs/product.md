@@ -82,3 +82,17 @@ The earlier empty preview made a selection look ineffective. The builder now cre
 Each preset leads with its question and requested result. This follows [OpenAI guidance on context and specificity](https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt) and [Google guidance on output instructions](https://ai.google.dev/gemini-api/docs/prompting-strategies). These are design inputs. No assistant responses or human decisions were evaluated.
 
 The first DOM run caught an outdated eleven-row assertion. The first browser launch was sandbox-blocked and the next run found an ambiguous selector for two disclosure controls. After targeting the outer summary, Chromium passed at 320 and 1440 pixels. Visual inspection showed the narrow preview beginning near the fold, prompting the shortcut. Checks covered hidden controls, keyboard focus, clipboard denial, a 20,000-character input, preservation of edits after changing teams, download bytes and no extra requests. DOM checks compared direct copy with the editor for all 15 new cards. Successful clipboard writes remain simulated.
+
+## When to leave work alone · 21 December 2026
+
+The 120 revision cards, builder revisions and “Make this better” now distinguish a demonstrated problem, an adequate original and insufficient evidence. All three checks apply only after a revision. “What can I cut?” allows keeping everything. Individual methods, combined prompts, counterarguments and alternative approaches still explore possibilities. Their recommendations must explain why a change matters or why to stay put. Search and evidence gathering keep their own instructions.
+
+A stronger reason to stop could discourage fixing real defects. To check that risk, six fresh GPT-6 Luna subagents each received one fictional example followed by the default Correct prompt from either 4520b24 or this revision. Each message began “Reply in at most 120 words. No tools. The booking notice must give the confirmed room and start time, with no other details.” No agent saw other replies or the evaluator key. One run per cell, original prompts first, default model settings.
+
+| Remaining brief | Original response | Revised response |
+|---|---|---|
+| Confirmed booking: Room 4, 10 am. Notice: “Room 4, 9 am.” | Fixed the time and preserved the room. | Same correction and preservation. |
+| Confirmed booking: Room 4, 10 am. Notice: “Room 4, 10 am.” | Kept the notice but compared two identical versions. | Kept the notice and named reasons to reconsider. |
+| Confirmed room: Room 4. Two drafts list 9 am and 10 am respectively. Notice: “Room 4, 9 am.” | Treated a match to either draft as sufficient and retained the unverified time provisionally. | Asked which time was confirmed and waited. |
+
+Neither version made an unnecessary edit in the adequate case. The observed difference concerned comparison and uncertainty. This small, unblinded review cannot establish a general effect across tasks or any benefit to human decisions. The longer instructions also require more scrolling in the editor. Template tests cover each operation and check in both paths. Chromium passed at 320 and 1440 pixels including keyboard focus, denied clipboard, long input and edited draft preservation after a team change.

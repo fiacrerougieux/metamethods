@@ -3,7 +3,7 @@
     "id": "better",
     "label": "Make this better",
     "hint": "Revise the work and check what improved.",
-    "prompt": "Define better for the people affected. Preserve what works. Make the highest-impact revision you can, show the revised version and compare it with the original. Check for regressions. Separate observed changes from predictions and tell me when to stop.",
+    "prompt": "Define better for the people affected. Preserve what works. Focus on the highest-impact issue, if any.",
     "starter": false
   },
   {
@@ -73,7 +73,7 @@
     "id": "cut",
     "label": "What can I cut?",
     "hint": "Remove work while preserving the outcome.",
-    "prompt": "Identify one thing I can remove, defer or do manually without sacrificing the outcome that matters most. Say what I would give up and what to watch for so I know if I cut too far.",
+    "prompt": "Can I remove, defer or do one thing manually without sacrificing the outcome that matters most? If the evidence is insufficient, ask for what is missing and wait. If no cut is justified, explain why and what evidence could change that judgement. Otherwise, name the cut, what I would give up and what to watch for so I know if I cut too far.",
     "starter": false
   }
 ]

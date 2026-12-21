@@ -147,3 +147,31 @@ test("builder uses chat context only until a brief is entered", () => {
   }
   expect(() => buildPrompt({ brief: "", ids: [] })).toThrow();
 });
+
+test("only an actual revision triggers comparison, including in the builder", () => {
+  function checkDecision(prompt: string, verifier: string) {
+    expect(prompt).toContain("ask for the missing fact and wait");
+    expect(prompt).toContain("why the original should stand and what evidence would change");
+    expect(prompt).toContain("Otherwise, show the revision.");
+    expect(verifier).toMatch(/^Only if you revise,/);
+    expect(prompt.indexOf(verifier)).toBeGreaterThan(prompt.indexOf("show the revision."));
+    expect(prompt.slice(0, prompt.indexOf(verifier))).not.toMatch(/both versions|cite one concrete difference/i);
+  }
+  checkDecision(action("better"), get(verifiers, "baseline").text);
+  for (const op of operations)
+    for (const v of verifiers) {
+      checkDecision(revisionPrompt(op.id, "", v.id), v.text);
+      checkDecision(session({ ...base, revision: [op.id, qualities[0].id, v.id] }), v.text);
+    }
+  expect(action("cut")).toContain("If no cut is justified");
+});
+
+test("exploring an alternative does not require recommending it", () => {
+  for (const prompt of [
+    action("alternate"), action("break"), session(base),
+    ...angles.map(m => methodPrompt(m.id)),
+  ]) {
+    expect(prompt).toContain("keeping the current approach");
+    expect(prompt).toContain("name the missing evidence");
+  }
+});

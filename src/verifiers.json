@@ -1,5 +1,5 @@
 [
- {"id":"baseline","label":"Compare with the original","text":"Choose an observable criterion before revising. Apply it to both versions. Cite one concrete difference and check for a regression."},
- {"id":"control","label":"Test a negative case","text":"Choose a case the revision should help and a control where it should change nothing. Compare both versions on each. Report any unintended change."},
- {"id":"blind","label":"Plan a blind comparison","text":"Design a blinded comparison with the original. Define the reviewer task and tie rule before presenting unlabelled alternatives in random order. Wait for real judgements."}
+ {"id":"baseline","label":"Compare with the original","text":"Only if you revise, apply the criterion to both versions, cite one concrete difference and check for a regression."},
+ {"id":"control","label":"Test a negative case","text":"Only if you revise, choose a case the revision should help and a control where it should change nothing. Compare both versions on each. Report any unintended change."},
+ {"id":"blind","label":"Plan a blind comparison","text":"Only if you revise, design a blinded comparison with the original. Define the reviewer task and tie rule before presenting unlabelled alternatives in random order. Wait for real judgements."}
 ]

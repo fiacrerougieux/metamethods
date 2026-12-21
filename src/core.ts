@@ -85,8 +85,15 @@ export function draw(previous?: string) {
   }
   return { id, text: "", key: "" };
 }
+const recommendation = "Before recommending a change, explain what problem it would solve. If keeping the current approach is justified, say why and what would change your mind. If you cannot decide, name the missing evidence.";
+const revisionDecision = "Choose an observable criterion before revising. Check whether the original falls short in a way that matters to the people affected. If evidence is insufficient, ask for the missing fact and wait. If no change is warranted, explain why the original should stand and what evidence would change that judgement. Otherwise, show the revision.";
+
 export function action(id: string, research = false) {
   let text = get(actions, id).prompt;
+  if (id === "alternate" || id === "break") text += " " + recommendation;
+  if (id === "better")
+    text += " " + revisionDecision + " " + get(verifiers, "baseline").text +
+      " Separate observed changes from predictions and tell me when to stop.";
   if (id === "find" && !research)
     text =
       "Plan a search for best practices in comparable situations without browsing. Give queries, selection criteria, potential contrary evidence and a stopping rule. Separate guidance, measured outcomes and common practice. Explain how to judge what transfers.";
@@ -102,7 +109,7 @@ export function improve(op: string, q: string, v: string) {
     quality = get(qualities, q);
   return `## Revision
 Aim for ${quality.label.toLowerCase()} quality (${quality.text.toLowerCase()}). Define this for the people affected and preserve what works.
-- ${o.label} — ${o.text} Work within the evidence restrictions above. If outside research is needed, propose a search plan only. Use this question to revise the work or explain why the original should stand.
+- ${o.label} — ${o.text} Work within the evidence restrictions above. If outside research is needed, propose a search plan only. ${revisionDecision}
 - ${get(verifiers, v).text} Separate actual checks from predictions. Report any trade-off and what remains untested.`;
 }
 export function revisionPrompt(id: string, quality = "", check = "baseline") {
@@ -113,7 +120,8 @@ export function revisionPrompt(id: string, quality = "", check = "baseline") {
     goal ? `Aim for ${goal.label.toLowerCase()} quality (${goal.text.toLowerCase()}).`
       : "Define what would make it better for the people affected.",
     `${operation.label} — ${operation.text}`,
-    "Use only supplied information. If research is needed, propose a search plan without browsing. Preserve what works. Show the revision or explain why the original should stand.",
+    "Use only supplied information. If research is needed, propose a search plan without browsing. Preserve what works.",
+    revisionDecision,
     get(verifiers, check).text,
     "Separate actual checks from predictions. Report trade-offs and anything untested.",
   ].join("\n\n");
@@ -144,6 +152,7 @@ export function methodPrompt(id: string) {
     example && `Creative example (never evidence) — “${example}”`,
     m.solo,
     m.limit,
+    recommendation,
   ].filter(Boolean).join("\n\n");
 }
 
@@ -219,7 +228,7 @@ function compose({
           ? "Label this a simulation. Give each method the same brief and one short report before comparing. Earlier sections can influence later ones. Do not claim independence."
           : "Apply this method directly."),
     starter ? `## ${pattern}\n${tasks}` : tasks,
-    "## Conclusion\nName the most consequential change or a reason to stay the course. Preserve disagreements and unresolved rights. Identify shared evidence and a next observation that would change the decision.",
+    "## Conclusion\nFocus on the most consequential choice. " + recommendation + " Preserve disagreements and unresolved rights. Identify shared evidence and a next observation that would change the decision.",
     revision && improve(...revision),
     notes &&
       team
