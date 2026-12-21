@@ -8,7 +8,8 @@ import {
   get,
   operations,
   qualities,
-  session,
+  buildPrompt,
+  methodPrompt,
   strategies,
   pool,
   verifiers,
@@ -30,7 +31,7 @@ on("close", () => dialog.close());
 on("help", () =>
   modal(
     "How it works",
-    `<p>Metamethods builds Markdown instructions for any AI assistant.</p><h3>Prompt library</h3><p>Swipe across a row or use the arrows to browse. Open a card to edit its prompt or use the copy icon to paste it into your current chat. Revision cards start with a general goal and a comparison with the original. Open one to choose a quality and a check. For “Find what works”, the default is a search plan. You can request a search in the preview.</p><h3>Deep thinking</h3><p>Write a brief and pick a question. A Council looks at it from several angles. Dialectic works through a case, a challenge and a new framing. Open a method to see its limits.</p><p>Check the prompt before sharing. Nothing runs here. The assistant receives what you paste. A download includes your brief. These methods are experimental.</p>`,
+    `<p>Metamethods builds Markdown instructions for any AI assistant.</p><h3>Prompt library</h3><p>Swipe across a row or use the arrows to browse. Open a card to edit its prompt or use the copy icon to paste it into your current chat. Revision cards start with a general goal and a comparison with the original. Open one to choose a quality and a check. For “Find what works”, the default is a search plan. You can request a search in the preview. Thinking methods work individually. Wild cards use fixed examples in the library.</p><h3>Prompt builder</h3><p>Pick a question to combine methods. Add context or use the current conversation. Open Customise to change methods, draw a wild card or add a revision.</p><p>Check the prompt before sharing. Nothing runs here. The assistant receives what you paste. A download includes your brief. These methods are experimental.</p>`,
   ),
 );
 let timer: number;
@@ -124,12 +125,36 @@ function previewRevision(id: string) {
   on("take", () => copy(edit.value));
 }
 
+function previewTemplate(label: string, prompt: string) {
+  modal(label, `<p>For your current chat</p>
+    <textarea id="follow" rows="11" aria-label="Editable prompt"></textarea>
+    <button class="solid" id="take">Copy prompt</button>`);
+  const edit = field("follow");
+  edit.value = prompt;
+  edit.oninput = () => (field("take").disabled = !edit.value.trim());
+  on("take", () => copy(edit.value));
+}
+
+const methods = angles.map(m => ({
+  id: m.id, label: m.name, text: m.job, template: methodPrompt(m.id),
+  keywords: [m.id, m.family, m.input, m.origin].join(" "), kind: "method",
+}));
+const combinations = strategies.map(s => ({
+  id: s.id, label: s.label, text: s.output,
+  template: buildPrompt({ brief: "", ids: s.ids, dialectic: s.pattern === "Dialectic" }),
+  keywords: s.pattern, kind: "strategy",
+}));
 const shelves = [
   { title: "Quick actions", items: actions },
   ...Array.from(new Set(operations.map(o => o.group)), title => ({
     title, items: operations.filter(o => o.group === title),
   })),
+  { title: "Thinking methods", items: methods.filter(m => !pool.includes(m.id)) },
+  { title: "Wild cards", items: methods.filter(m => pool.includes(m.id)) },
+  { title: "Combined prompts", items: combinations },
 ];
+
+el("total").textContent = String(shelves.reduce((n, shelf) => n + shelf.items.length, 0));
 
 function refreshButtons(track: HTMLElement) {
   const buttons = track.parentElement!.querySelectorAll<HTMLButtonElement>(".step");
@@ -200,16 +225,19 @@ function cards() {
       </div></div><div class="track"></div>`;
     const track = section.querySelector<HTMLElement>(".track")!;
     for (const [position, a] of items.entries()) {
+      const { id, label } = a;
       const quick = "hint" in a;
       const hint = quick ? a.hint : a.text;
-      if (!matches([title, a.label, hint, quick ? a.prompt : ""].join(" "), query)) continue;
-      const { id } = a;
+      const extra = quick ? a.prompt + (id === "find" ? " prompting promoting" : "")
+        : "template" in a ? a.keywords + " " + a.template : "";
+      if (!matches([title, label, hint, extra].join(" "), query)) continue;
       const art = quick ? icon(id) : motif(index, position);
       const item = document.createElement("article");
-      item.dataset[quick ? "action" : "operation"] = id;
+      item.dataset[quick ? "action" : "template" in a ? a.kind : "operation"] = id;
       item.innerHTML = `<button class="open">${art}<strong>${a.label}</strong><span>${hint}</span></button><button class="copy" aria-label="Copy ${a.label}" title="Copy prompt">${copyIcon}</button>`;
-      item.querySelector<HTMLButtonElement>(".open")!.onclick = () => quick ? previewAction(id) : previewRevision(id);
-      item.querySelector<HTMLButtonElement>(".copy")!.onclick = () => copy(quick ? action(id) : revisionPrompt(id));
+      item.querySelector<HTMLButtonElement>(".open")!.onclick = () =>
+        quick ? previewAction(id) : "template" in a ? previewTemplate(label, a.template) : previewRevision(id);
+      item.querySelector<HTMLButtonElement>(".copy")!.onclick = () => copy(quick ? action(id) : "template" in a ? a.template : revisionPrompt(id));
       track.append(item);
     }
     if (!track.children.length) continue;
@@ -243,35 +271,41 @@ let ids = [...strategies[0].ids],
 let generated = "",
   edited = false,
   editBase = "";
+on("jump", () => {
+  el(el("warning").hidden ? "preview" : "refresh").focus({ preventScroll: true });
+  document.querySelector(".preview")!.scrollIntoView({ block: "start" });
+});
 function stats() {
+  el("jump").textContent = el("warning").hidden ? "View prompt ↓" : "Review edits ↓";
   el("count").textContent =
     (preview.value.match(/\S+/g)?.length ?? 0) + " words";
   for (const id of ["copy", "download"])
     field(id).disabled =
-      !preview.value.trim() || !brief.value.trim() || !el("warning").hidden;
+      !preview.value.trim() || !el("warning").hidden;
 }
 function update() {
   const sources = ids.some((id) => get(angles, id).url);
   el("line").hidden = !sources;
-  generated = brief.value.trim()
-    ? session({
-        brief: brief.value,
-        ids,
-        dialectic,
-        wild,
-        notes: sources && field("notes").checked,
-        appendix: field("keys").checked,
-        revision: (el("rev") as HTMLDetailsElement).open
-          ? [
-              field("operation").value,
-              field("quality").value,
-              field("verifier").value,
-            ]
-          : undefined,
-      })
-    : "";
-  if (!edited) preview.value = generated;
-  preview.disabled = !generated && !edited;
+  generated = buildPrompt({
+    brief: brief.value,
+    ids,
+    dialectic,
+    wild,
+    notes: sources && field("notes").checked,
+    appendix: field("keys").checked,
+    revision: (el("rev") as HTMLDetailsElement).open
+      ? [
+          field("operation").value,
+          field("quality").value,
+          field("verifier").value,
+        ]
+      : undefined,
+  });
+  if (!edited && preview.value !== generated) {
+    preview.value = generated;
+    preview.scrollTop = 0;
+  }
+
   el("warning").hidden = !edited || generated === editBase;
   stats();
 }

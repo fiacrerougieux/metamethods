@@ -1,6 +1,8 @@
 import { test, expect } from "bun:test";
 import {
   action,
+  buildPrompt,
+  methodPrompt,
   actions,
   angles,
   draw,
@@ -119,4 +121,29 @@ test("library revisions work without a session or a search", () => {
     }
   }
   expect(() => revisionPrompt("unknown")).toThrow();
+});
+
+test("individual cards preserve solo limits and supply fixed creative inputs", () => {
+  for (const m of angles) {
+    const text = methodPrompt(m.id);
+    expect(text).toContain(m.solo);
+    expect(text).toContain(m.limit);
+    expect(methodPrompt(m.id)).toBe(text);
+  }
+  expect(methodPrompt("70")).toContain("Move the last check");
+  expect(methodPrompt("73")).toContain("seed library");
+  expect(() => methodPrompt("99")).toThrow();
+});
+
+test("builder uses chat context only until a brief is entered", () => {
+  for (const s of strategies) {
+    const selection = { ids: s.ids, dialectic: s.pattern === "Dialectic" };
+    const chat = buildPrompt({ ...selection, brief: " " });
+    expect(chat).toContain(s.label);
+    expect(chat).toContain("ask me what to analyse and wait");
+    const withBrief = buildPrompt({ ...selection, brief: base.brief });
+    expect(withBrief).not.toContain("in this chat");
+    expect(withBrief.split("Δt")).toHaveLength(2);
+  }
+  expect(() => buildPrompt({ brief: "", ids: [] })).toThrow();
 });

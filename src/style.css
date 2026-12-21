@@ -594,3 +594,46 @@ nav button {
     font-size: clamp(13px, 4vw, 15px);
   }
 }
+#builder #choose {
+  margin: 6px 0 16px;
+}
+#starters {
+  margin-bottom: 22px;
+}
+#starters button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#starters button::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1px solid #94948d;
+  border-radius: 50%;
+}
+#starters button[aria-pressed="true"]::before {
+  background: var(--blue);
+  border-color: var(--blue);
+  box-shadow: inset 0 0 0 3px white;
+}
+#custom > summary {
+  color: var(--blue);
+}
+#guide {
+  color: var(--muted);
+}
+@media (max-width: 760px) {
+  #builder { padding-top: 12px; }
+  .preview { margin-top: 10px; }
+  #preview { height: 36vh; }
+}
+#jump { display: none; }
+@media (max-width: 760px) {
+  #jump {
+    display: block;
+    float: right;
+    font-weight: bold;
+  }
+}

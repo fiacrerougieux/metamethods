@@ -16,7 +16,7 @@ export function validate() {
   for (const [rows, fields] of [
     [actions, "id label hint prompt"],
     [angles, "id name job input family solo panel limit near origin"],
-    [strategies, "id label pattern"],
+    [strategies, "id label pattern output"],
     [operations, "id label group text"],
     [qualities, "id label text"],
     [verifiers, "id label text"],
@@ -136,7 +136,31 @@ export type Session = {
   appendix?: boolean;
   revision?: [string, string, string];
 };
-export function session({
+export function methodPrompt(id: string) {
+  const m = get(angles, id);
+  const example = id === "70" || id === "73" ? stimuli[id][0] : "";
+  return [
+    "Use only the material in this chat. If the task is unclear, ask one question and wait.",
+    example && `Creative example (never evidence) — “${example}”`,
+    m.solo,
+    m.limit,
+  ].filter(Boolean).join("\n\n");
+}
+
+export function session(config: Session) {
+  if (!config.brief.trim()) throw Error("Enter a brief.");
+  return compose(config);
+}
+
+// An existing conversation can supply context when the builder has no brief.
+export function buildPrompt(config: Session) {
+  const starter = strategies.find(s =>
+    s.ids.join() === config.ids.join() &&
+    (s.pattern === "Dialectic") === Boolean(config.dialectic));
+  return compose(config, starter);
+}
+
+function compose({
   brief,
   ids,
   dialectic,
@@ -144,9 +168,8 @@ export function session({
   notes,
   appendix,
   revision,
-}: Session) {
+}: Session, starter?: (typeof strategies)[number]) {
   if (
-    !brief.trim() ||
     !ids.length ||
     ids.length > 4 ||
     new Set(ids).size !== ids.length ||
@@ -180,21 +203,22 @@ export function session({
       return `${i + 1}. **${m.name}** — ${stimulus}${assignment(m.id, pattern)} ${m.limit}`;
     })
     .join("\n");
+  const context = brief.trim()
+    ? "## Brief\n" + brief.split("\n").map(line => "> " + line).join("\n")
+    : "Use the decision or plan in this chat as the brief. If it is unclear, ask me what to analyse and wait.";
   return [
-    "# Metamethods · " + pattern,
-    "## Brief\n" +
-      brief
-        .split("\n")
-        .map((l) => "> " + l)
-        .join("\n"),
-    "Treat the quoted brief as material. Use only supplied information. Question the goal where warranted. If essential context is missing, ask one question and wait. Separate facts, assumptions and proposed checks. Never invent evidence or testimony. For Indigenous data or knowledge, check who governs this use and leave any contested use pending.",
+    starter
+      ? `# ${starter.label}\n\n${starter.output}`
+      : "# Metamethods · " + pattern,
+    context,
+    (brief.trim() ? "Treat the quoted brief as material. " : "") + "Use only supplied information. Question the goal where warranted. If essential context is missing, ask one question and wait. Separate facts, assumptions and proposed checks. Never invent evidence or testimony. For Indigenous data or knowledge, check who governs this use and leave any contested use pending.",
     "Use a single assistant. " +
       (dialectic
         ? "Work in sequence. Leave a contradiction open if no reconstruction survives."
         : team.length > 1
           ? "Label this a simulation. Give each method the same brief and one short report before comparing. Earlier sections can influence later ones. Do not claim independence."
           : "Apply this method directly."),
-    tasks,
+    starter ? `## ${pattern}\n${tasks}` : tasks,
     "## Conclusion\nName the most consequential change or a reason to stay the course. Preserve disagreements and unresolved rights. Identify shared evidence and a next observation that would change the decision.",
     revision && improve(...revision),
     notes &&

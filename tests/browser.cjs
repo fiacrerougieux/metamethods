@@ -25,7 +25,32 @@ async function run() {
     d.querySelectorAll("[data-action]").length,
     require("../src/actions.json").length,
   );
-  assert.equal(d.querySelectorAll(".track").length, 11);
+  const groups = new Set(require("../src/operations.json").map(o => o.group));
+  assert.deepEqual(Array.from(d.querySelectorAll("#grid h2"), h => h.firstChild.textContent.trim()),
+    ["Quick actions", ...groups, "Thinking methods", "Wild cards", "Combined prompts"]);
+  assert.equal(d.querySelectorAll("article").length, 146);
+  assert.equal($("#total").textContent, "146");
+  for (const [kind, rows] of [["method", require("../src/angles.json")],
+                              ["strategy", require("../src/strategies.json")]]) {
+    for (const row of rows) {
+      const card = `[data-${kind}="${row.id}"]`;
+      click(card + " .copy");
+      click(card + " .open");
+      assert.equal($("#follow").value, copied);
+      assert(copied.includes(row.solo || row.label));
+      input("#follow", "  Edited 🌞  ");
+      click("#take");
+      assert.equal(copied, "  Edited 🌞  ");
+      click("#close");
+    }
+  }
+  for (const q of ["prompting best practices", "promoting best practice"]) {
+    input("#filter", q);
+    assert($("[data-action=find]"));
+  }
+  input("#filter", "Derrida");
+  assert($('[data-method="66"]'));
+  input("#filter", "");
   assert.deepEqual(Array.from(d.querySelectorAll("[data-operation]"), a => a.dataset.operation),
     require("../src/operations.json").map(o => o.id));
   click(".copy");
@@ -66,6 +91,15 @@ async function run() {
   click("#deep");
   assert.equal($("#example"), null);
   assert.equal($("#brief").value, "");
+  assert(!$("#custom").open);
+  click("#choices");
+  click("#copy");
+  assert.match(copied, /Dialectic/);
+  assert.match(copied, /in this chat/);
+  click("#burden");
+  assert.match($("#preview").value, /Who pays/);
+  click("#risk");
+  click("#custom > summary");
   input("#brief", "Should we run a workshop online or in person this month?");
   assert.match($("#preview").value, /Pre-Mortem/);
   click("#roll");

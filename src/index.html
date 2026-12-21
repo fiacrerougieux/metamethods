@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="Discover and combine thinking methods into portable Markdown prompts for AI."
+      content="Discover and combine thinking methods into portable Your prompts for AI."
     />
     <title>Metamethods</title>
     <!--styles-->
@@ -23,12 +23,12 @@
     <main class="wrap">
       <section id="hero">
         <h1>Methods for making things <em>better.</em></h1>
-        <p>Browse 131 prompts. Open a card to edit or use the copy icon for your AI chat.</p>
+        <p>Browse <span id="total"></span> prompts. Open a card to edit or use the copy icon for your AI chat.</p>
         <svg id="art" viewBox="0 0 500 260" aria-hidden="true"></svg>
       </section>
       <nav>
         <button id="quick" aria-pressed="true">Prompt library</button
-        ><button id="deep" aria-pressed="false">Deep thinking</button>
+        ><button id="deep" aria-pressed="false">Prompt builder</button>
         <label class="search"
           ><svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="10" cy="10" r="7" />
@@ -45,42 +45,43 @@
       </section>
       <section id="builder" hidden>
         <div>
+          <h2 id="choose">Choose a question</h2>
+          <div id="starters" role="group" aria-labelledby="choose"></div>
           <div class="row">
-            <label for="brief">Your brief</label>
+            <label for="brief">Add context (optional)</label>
           </div>
-          <textarea
-            id="brief"
-            autocomplete="off"
-            rows="4"
-            placeholder="What are you working on? Include your goal, options and constraints."
-          ></textarea>
-          <h2>Choose a starting question</h2>
-          <div id="starters"></div>
-          <div class="row">
-            <h2 id="pattern"></h2>
-            <button class="link" id="browse">Browse methods +</button>
-          </div>
-          <div id="team"></div>
-          <div id="draw"></div>
-          <details id="rev">
-            <summary>Add a revision and a check</summary>
-            <label>Operation<select id="operation"></select></label>
-            <label>Quality<select id="quality"></select></label>
-            <label>Verifier<select id="verifier"></select></label>
+          <textarea id="brief" autocomplete="off" rows="3"
+            placeholder="Leave blank to use your current chat, or describe your goal and constraints."></textarea>
+          <button id="jump" class="link">View prompt ↓</button>
+          <details id="custom">
+            <summary>Customise</summary>
+            <div class="row">
+              <h2 id="pattern"></h2>
+              <button class="link" id="browse">Browse methods +</button>
+            </div>
+            <div id="team"></div>
+            <div id="draw"></div>
+            <details id="rev">
+              <summary>Add a revision and a check</summary>
+              <label>Operation<select id="operation"></select></label>
+              <label>Quality<select id="quality"></select></label>
+              <label>Verifier<select id="verifier"></select></label>
+            </details>
+            <label class="option" id="line"
+              ><input type="checkbox" id="notes" />Include reading notes</label
+            >
+            <label class="option"
+              ><input type="checkbox" id="keys" />Include /find, /break and /test
+              follow-ups</label
+            >
           </details>
-          <label class="option" id="line"
-            ><input type="checkbox" id="notes" />Include reading notes</label
-          >
-          <label class="option"
-            ><input type="checkbox" id="keys" />Include /find, /break and /test
-            follow-ups</label
-          >
         </div>
         <div class="preview">
           <div class="row">
-            <label for="preview">Markdown prompt</label
+            <label for="preview">Your prompt</label
             ><small id="count"></small>
           </div>
+          <small id="guide">Updates automatically until you edit it. Copy and paste into your AI chat.</small>
           <p id="warning" hidden>
             Settings changed. Your edited draft is preserved.
             <button class="link" id="refresh">Use new prompt</button>
@@ -89,15 +90,14 @@
           <textarea
             id="preview"
             autocomplete="off"
-            placeholder="Enter a brief to generate your editable prompt."
+            aria-describedby="guide"
           ></textarea>
           <div class="buttons">
-            <button class="solid" id="copy">Copy session</button
+            <button class="solid" id="copy">Copy prompt</button
             ><button class="outline" id="download">Download .md</button>
           </div>
           <p>
-            Only this text is exported, including your brief. Drafts stay in
-            this tab until you reload or close it.
+            Only the text above is shared when you paste it. Reloading clears your draft.
           </p>
         </div>
       </section>

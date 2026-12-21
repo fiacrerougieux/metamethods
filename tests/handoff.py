@@ -25,6 +25,8 @@ def exercise(browser, width, screenshots):
 
     fits()
     capture("actions")
+    if screenshots:
+        page.screenshot(path=screenshots / f"library-{width}.png")
     page.keyboard.press("Tab")
     expect(get("#help")).to_be_focused()
     page.keyboard.press("Enter")
@@ -49,7 +51,7 @@ def exercise(browser, width, screenshots):
         page.keyboard.press("Escape")
 
     rows = get(".track")
-    assert rows.count() == 11
+    assert rows.count() == 14
     get(".step").nth(1).click()
     page.wait_for_function("document.querySelector('.track').scrollLeft > 150")
     assert rows.nth(1).evaluate("e => e.scrollLeft") == 0
@@ -76,8 +78,24 @@ def exercise(browser, width, screenshots):
     }""")
     page.keyboard.press("ArrowDown")
     expect(rows.nth(1).locator(":focus")).to_have_count(1)
+    # The appended shelves must be reachable without filtering.
+    rows.nth(10).locator(".open").first.focus()
+    for row in range(11, 14):
+        page.keyboard.press("ArrowDown")
+        expect(rows.nth(row).locator(":focus")).to_have_count(1)
+    rows.last.locator(".open").last.focus()
+    expect(rows.last.locator(".open").last).to_be_in_viewport()
+    fits()
     get("#filter").fill("zzzzzz")
     expect(rows).to_have_count(0)
+    get("#filter").fill("Thinking methods")
+    expect(get("[data-method]")).to_have_count(9)
+    capture("methods")
+    get('[data-method="05"] .open').click()
+    single = get("#follow").input_value()
+    assert "Rank five" in single
+    get("#take").click()
+    manual(single)
     get("#filter").fill("subtract")
     expect(rows).to_have_count(1)
     expect(get(".step").first).to_be_hidden()
@@ -90,7 +108,7 @@ def exercise(browser, width, screenshots):
     get("#take").click()
     manual(revision)
     get("#filter").fill("")
-    expect(rows).to_have_count(11)
+    expect(rows).to_have_count(14)
     get(".open").first.click()
     sample = "  e\u0301 · 中文 · 🌞\n\n **edited**  \n"
     get("#follow").fill(sample)
@@ -101,12 +119,23 @@ def exercise(browser, width, screenshots):
     page.keyboard.press("Enter")
     expect(get("#example")).to_have_count(0)
     expect(get("#brief")).to_be_empty()
-    expect(get("#copy")).to_be_disabled()
+    expect(get("#browse")).to_be_hidden()
+    get("#burden").click()
+    assert "Who pays" in get("#preview").input_value()
+    if width == 320:
+        get("#jump").click()
+        expect(get("#preview")).to_be_focused()
+    get("#copy").click()
+    manual(get("#preview").input_value())
+    get("#risk").click()
     get("#brief").fill("Should we run a workshop online or in person this month?")
     preview = get("#preview")
     brief = get("#brief").input_value()
     assert "Council" in preview.input_value()
     get("#choices").click()
+    capture("builder")
+    get("#custom > summary").focus()
+    page.keyboard.press("Enter")
     get("#keys").check()
     combined = preview.input_value()
     assert "Dialectic" in combined and combined.count(brief) == 1

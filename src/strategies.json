@@ -1,5 +1,5 @@
 [
- {"id":"risk","label":"What could derail this plan?","pattern":"Council","ids":["05","68","55"]},
- {"id":"choices","label":"Are these really my only choices?","pattern":"Dialectic","ids":["13","66","61"]},
- {"id":"burden","label":"Who pays for this decision?","pattern":"Council","ids":["08","67","77"]}
+ {"id":"risk","output":"Identify a plausible failure, the dependency behind it and a low-cost test.","label":"What could derail this plan?","pattern":"Council","ids":["05","68","55"]},
+ {"id":"choices","output":"Make the strongest case, challenge it and explain whether a third option holds up.","label":"Are these really my only choices?","pattern":"Dialectic","ids":["13","66","61"]},
+ {"id":"burden","output":"Compare the options, identify who bears the costs and propose a safeguard.","label":"Who pays for this decision?","pattern":"Council","ids":["08","67","77"]}
 ]
