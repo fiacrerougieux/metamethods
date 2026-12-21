@@ -6,6 +6,7 @@ import {
   draw,
   get,
   improve,
+  revisionPrompt,
   operations,
   qualities,
   session,
@@ -103,4 +104,19 @@ test("all operation and quality IDs resolve, with a concrete check", () => {
       expect(result).toContain(q.text.toLowerCase());
       expect(result).toContain(get(verifiers, "control").text);
     }
+});
+
+test("library revisions work without a session or a search", () => {
+  for (const op of operations) {
+    expect(revisionPrompt(op.id)).toContain(get(verifiers, "baseline").text);
+    for (const q of qualities) {
+      const text = revisionPrompt(op.id, q.id, "blind");
+      expect(text).toContain(op.text);
+      expect(text).toContain(q.text.toLowerCase());
+      expect(text).toContain(get(verifiers, "blind").text);
+      expect(text).toContain("without browsing");
+      expect(text).not.toContain("restrictions above");
+    }
+  }
+  expect(() => revisionPrompt("unknown")).toThrow();
 });

@@ -22,9 +22,12 @@ w.eval($("script").textContent);
 $("script").remove();
 async function run() {
   assert.equal(
-    d.querySelectorAll("article").length,
+    d.querySelectorAll("[data-action]").length,
     require("../src/actions.json").length,
   );
+  assert.equal(d.querySelectorAll(".track").length, 11);
+  assert.deepEqual(Array.from(d.querySelectorAll("[data-operation]"), a => a.dataset.operation),
+    require("../src/operations.json").map(o => o.id));
   click(".copy");
   await Promise.resolve();
   assert.match(copied, /Define better/);
@@ -38,8 +41,32 @@ async function run() {
   await Promise.resolve();
   assert.match(copied, /Search for/);
   click("#close");
+  input("#filter", "subtract");
+  click("[data-operation=subtract] .copy");
+  await Promise.resolve();
+  const defaultPrompt = copied;
+  click("[data-operation=subtract] .open");
+  assert.equal($("#follow").value, defaultPrompt);
+  $("#goal").value = "aesthetic";
+  $("#goal").onchange();
+  assert.match($("#follow").value, /aesthetic quality/);
+  input("#follow", "  Revised 🌊  ");
+  w.confirm = () => false;
+  $("#check").value = "blind";
+  $("#check").onchange();
+  assert.equal($("#check").value, "baseline");
+  click("#take");
+  await Promise.resolve();
+  assert.equal(copied, "  Revised 🌊  ");
+  w.confirm = () => true;
+  click("#close");
+  click("[data-operation=subtract] .copy");
+  await Promise.resolve();
+  assert.equal(copied, defaultPrompt);
   click("#deep");
-  click("#example");
+  assert.equal($("#example"), null);
+  assert.equal($("#brief").value, "");
+  input("#brief", "Should we run a workshop online or in person this month?");
   assert.match($("#preview").value, /Pre-Mortem/);
   click("#roll");
   assert.match($("#preview").value, /Analyst|Collagist|Strategist/);

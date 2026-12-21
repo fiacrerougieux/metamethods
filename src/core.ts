@@ -105,6 +105,20 @@ Aim for ${quality.label.toLowerCase()} quality (${quality.text.toLowerCase()}). 
 - ${o.label} — ${o.text} Work within the evidence restrictions above. If outside research is needed, propose a search plan only. Use this question to revise the work or explain why the original should stand.
 - ${get(verifiers, v).text} Separate actual checks from predictions. Report any trade-off and what remains untested.`;
 }
+export function revisionPrompt(id: string, quality = "", check = "baseline") {
+  const operation = get(operations, id);
+  const goal = quality ? get(qualities, quality) : null;
+  return [
+    "Use the work in this chat. If the target is unclear, ask which item to revise and wait.",
+    goal ? `Aim for ${goal.label.toLowerCase()} quality (${goal.text.toLowerCase()}).`
+      : "Define what would make it better for the people affected.",
+    `${operation.label} — ${operation.text}`,
+    "Use only supplied information. If research is needed, propose a search plan without browsing. Preserve what works. Show the revision or explain why the original should stand.",
+    get(verifiers, check).text,
+    "Separate actual checks from predictions. Report trade-offs and anything untested.",
+  ].join("\n\n");
+}
+
 export function assignment(id: string, pattern: string) {
   const method = get(angles, id);
   if (pattern === "Dialectic") {

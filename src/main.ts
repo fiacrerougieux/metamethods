@@ -1,5 +1,6 @@
 import {
   assignment,
+  revisionPrompt,
   action,
   actions,
   angles,
@@ -13,7 +14,7 @@ import {
   verifiers,
   type Session,
 } from "./core";
-import { illustrate, icon, copyIcon } from "./art";
+import { illustrate, icon, motif, copyIcon } from "./art";
 const el = (id: string) => document.getElementById(id)!;
 const field = (id: string) => el(id) as HTMLInputElement;
 const dialog = document.querySelector("dialog")!;
@@ -29,7 +30,7 @@ on("close", () => dialog.close());
 on("help", () =>
   modal(
     "How it works",
-    `<p>Metamethods builds Markdown instructions for any AI assistant.</p><h3>Quick actions</h3><p>Use the copy icon for a follow-up in your current chat. Open the title to edit it first. For “Find what works”, the default is a search plan. You can request a search in the preview.</p><h3>Deep thinking</h3><p>Write a brief and pick a question. A Council looks at it from several angles. Dialectic works through a case, a challenge and a new framing. Open a method to see its limits.</p><p>Check the prompt before sharing. Nothing runs here. The assistant receives what you paste. A download includes your brief. These methods are experimental.</p>`,
+    `<p>Metamethods builds Markdown instructions for any AI assistant.</p><h3>Prompt library</h3><p>Swipe across a row or use the arrows to browse. Open a card to edit its prompt or use the copy icon to paste it into your current chat. Revision cards start with a general goal and a comparison with the original. Open one to choose a quality and a check. For “Find what works”, the default is a search plan. You can request a search in the preview.</p><h3>Deep thinking</h3><p>Write a brief and pick a question. A Council looks at it from several angles. Dialectic works through a case, a challenge and a new framing. Open a method to see its limits.</p><p>Check the prompt before sharing. Nothing runs here. The assistant receives what you paste. A download includes your brief. These methods are experimental.</p>`,
   ),
 );
 let timer: number;
@@ -92,24 +93,137 @@ function matches(text: string, q: string) {
     .split(" ")
     .every((w) => norm(text).includes(w));
 }
+function previewRevision(id: string) {
+  const operation = get(operations, id);
+  modal(operation.label, `
+    <p>${operation.text}</p>
+    <div class="options">
+      <label>Quality<select id="goal"><option value="">General</option></select></label>
+      <label>Check<select id="check"></select></label>
+    </div>
+    <textarea id="follow" rows="10" aria-label="Editable revision"></textarea>
+    <button class="solid" id="take">Copy prompt</button>`);
+  const goal = el("goal") as HTMLSelectElement;
+  const check = el("check") as HTMLSelectElement;
+  for (const q of qualities) goal.add(new Option(q.label, q.id));
+  for (const v of verifiers) check.add(new Option(v.label, v.id));
+  const edit = field("follow");
+  let previous = [goal.value, check.value];
+  edit.value = revisionPrompt(id);
+  edit.oninput = () => (field("take").disabled = !edit.value.trim());
+  goal.onchange = check.onchange = () => {
+    if (edit.value !== revisionPrompt(id, previous[0], previous[1]) &&
+        !confirm("Replace your edits with the updated prompt?")) {
+      [goal.value, check.value] = previous;
+      return;
+    }
+    previous = [goal.value, check.value];
+    edit.value = revisionPrompt(id, goal.value, check.value);
+    field("take").disabled = false;
+  };
+  on("take", () => copy(edit.value));
+}
+
+const shelves = [
+  { title: "Quick actions", items: actions },
+  ...Array.from(new Set(operations.map(o => o.group)), title => ({
+    title, items: operations.filter(o => o.group === title),
+  })),
+];
+
+function refreshButtons(track: HTMLElement) {
+  const buttons = track.parentElement!.querySelectorAll<HTMLButtonElement>(".step");
+  const end = track.scrollWidth - track.clientWidth;
+  buttons[0].hidden = buttons[1].hidden = end <= 1;
+  buttons[0].setAttribute("aria-disabled", String(track.scrollLeft <= 1));
+  buttons[1].setAttribute("aria-disabled", String(track.scrollLeft >= end - 1));
+}
+
+function setupRow(section: HTMLElement) {
+  const track = section.querySelector<HTMLElement>(".track")!;
+  const buttons = section.querySelectorAll<HTMLButtonElement>(".step");
+  const prev = buttons[0], next = buttons[1];
+  const updateEnds = () => refreshButtons(track);
+  // Keep focus on the controls when they reach either end.
+  for (const button of [prev, next]) button.onclick = () => {
+    if (track.childElementCount < 2 || button.getAttribute("aria-disabled") === "true") return;
+    const cards = track.querySelectorAll("article");
+    const step = cards[1].offsetLeft - cards[0].offsetLeft;
+    track.scrollBy({ left: button === next ? step : -step });
+  };
+  track.onscroll = updateEnds;
+  sizes?.observe(track);
+  track.onkeydown = (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const target = event.target as HTMLElement;
+    const card = target.closest("article");
+    if (!card) return;
+    let adjacent = event.key === "ArrowRight" ? card.nextElementSibling
+      : event.key === "ArrowLeft" ? card.previousElementSibling : null;
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      const row = event.key === "ArrowDown" ? section.nextElementSibling : section.previousElementSibling;
+      if (!row) return;
+      const x = card.getBoundingClientRect().left;
+      adjacent = Array.from(row.querySelectorAll("article")).reduce((best, item) =>
+        Math.abs(item.getBoundingClientRect().left - x) <
+        Math.abs(best.getBoundingClientRect().left - x) ? item : best);
+    }
+    if (!adjacent) return;
+    event.preventDefault();
+    adjacent.querySelector<HTMLButtonElement>(target.matches(".copy") ? ".copy" : ".open")!.focus();
+  };
+  track.addEventListener("focusin", (event) => {
+    (event.target as HTMLElement).closest("article")?.scrollIntoView({
+      block: "nearest", inline: "nearest", behavior: "instant",
+    });
+  });
+  updateEnds();
+}
+
+const sizes = typeof ResizeObserver === "undefined" ? null :
+  new ResizeObserver(entries => {
+    for (const { target } of entries) refreshButtons(target as HTMLElement);
+  });
+
 function cards() {
   const grid = el("grid");
+  sizes?.disconnect();
   grid.replaceChildren();
-  for (const a of actions) {
-    if (!matches([a.label, a.hint, a.prompt].join(" "), field("filter").value))
-      continue;
-    const item = document.createElement("article");
-    item.innerHTML = `<button class="open">${icon(a.id)}<strong>${a.label}</strong><span>${a.hint}</span></button><button class="copy" aria-label="Copy ${a.label}" title="Copy prompt">${copyIcon}</button>`;
-    item.querySelector<HTMLButtonElement>(".open")!.onclick = () =>
-      previewAction(a.id);
-    item.querySelector<HTMLButtonElement>(".copy")!.onclick = () =>
-      copy(action(a.id));
-    grid.append(item);
+  const query = field("filter").value;
+  for (const [index, { title, items }] of shelves.entries()) {
+    const section = document.createElement("section");
+    section.setAttribute("aria-labelledby", `category-${index}`);
+    section.innerHTML = `<div class="row"><h2 id="category-${index}">${title}</h2>
+      <div class="steps">
+        <button class="step" aria-label="Previous card in ${title}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="step" aria-label="Next card in ${title}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div></div><div class="track"></div>`;
+    const track = section.querySelector<HTMLElement>(".track")!;
+    for (const [position, a] of items.entries()) {
+      const quick = "hint" in a;
+      const hint = quick ? a.hint : a.text;
+      if (!matches([title, a.label, hint, quick ? a.prompt : ""].join(" "), query)) continue;
+      const { id } = a;
+      const art = quick ? icon(id) : motif(index, position);
+      const item = document.createElement("article");
+      item.dataset[quick ? "action" : "operation"] = id;
+      item.innerHTML = `<button class="open">${art}<strong>${a.label}</strong><span>${hint}</span></button><button class="copy" aria-label="Copy ${a.label}" title="Copy prompt">${copyIcon}</button>`;
+      item.querySelector<HTMLButtonElement>(".open")!.onclick = () => quick ? previewAction(id) : previewRevision(id);
+      item.querySelector<HTMLButtonElement>(".copy")!.onclick = () => copy(quick ? action(id) : revisionPrompt(id));
+      track.append(item);
+    }
+    if (!track.children.length) continue;
+    section.querySelector("h2")!.insertAdjacentHTML("beforeend", ` <small>${track.childElementCount}</small>`);
+    grid.append(section);
+    setupRow(section);
   }
   if (!grid.children.length)
-    grid.textContent = "No matching actions. Try “evidence” or “plan”.";
+    grid.textContent = "No matching prompts. Try “evidence” or “plan”.";
 }
-field("filter").oninput = cards;
+field("filter").oninput = () => {
+  cards();
+  window.scrollTo(0, 0);
+};
 for (const id of ["quick", "deep"])
   on(id, () => {
     const deep = id === "deep";
@@ -178,12 +292,6 @@ on("refresh", () => {
   }
 });
 brief.oninput = update;
-on("example", () => {
-  if (brief.value && !confirm("Replace your brief with the example?")) return;
-  brief.value =
-    "We have six months to investigate PV module degradation. Should we build a laboratory test first or collect field data? Cost and time to credible evidence matter. We have no budget figures, access agreement or existing measurements.";
-  update();
-});
 function render() {
   strategies.forEach((s) =>
     el(s.id).setAttribute(

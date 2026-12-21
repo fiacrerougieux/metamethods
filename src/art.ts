@@ -65,3 +65,16 @@ export function icon(id: string) {
 }
 export const copyIcon =
   '<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg>';
+
+// Deterministic line studies for the ten revision groups.
+export function motif(group: number, position: number) {
+  const lines = repeat(12, i => {
+    const angle = i * (2 + (position * 7) % 19);
+    const x = 11 + i * 1.6;
+    const y = 20 + 6 * Math.sin(i * (group + 1 + position) / 10);
+    return (group + position) % 2
+      ? `<ellipse cx="${x}" cy="${y}" rx="${4 + group / 2}" ry="12" transform="rotate(${angle} ${x} ${y})"/>`
+      : `<rect x="9" y="9" width="22" height="22" rx="${group / 3}" transform="rotate(${angle} 20 20) scale(${1 - i * .048}) translate(${i * 1.4} ${i * 1.4})"/>`;
+  });
+  return `<svg aria-hidden="true" viewBox="-2 -2 44 44">${lines}</svg>`;
+}

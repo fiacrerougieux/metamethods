@@ -7,7 +7,7 @@ APP = (Path(__file__).resolve().parents[1] / "dist/index.html").as_uri()
 
 
 def exercise(browser, width, screenshots):
-    context = browser.new_context(viewport={"width": width, "height": 760})
+    context = browser.new_context(has_touch=width == 320, viewport={"width": width, "height": 760})
     page = context.new_page()
     page.set_default_timeout(4000)
     errors, requests = [], []
@@ -48,6 +48,49 @@ def exercise(browser, width, screenshots):
         fits()
         page.keyboard.press("Escape")
 
+    rows = get(".track")
+    assert rows.count() == 11
+    get(".step").nth(1).click()
+    page.wait_for_function("document.querySelector('.track').scrollLeft > 150")
+    assert rows.nth(1).evaluate("e => e.scrollLeft") == 0
+    get(".step").first.click()
+    page.wait_for_function("document.querySelector('.track').scrollLeft === 0")
+    if width == 320:
+        for kind, x in [("touchStart", 215), ("touchMove", 140),
+                        ("touchMove", 45), ("touchEnd", None)]:
+            cdp.send("Input.dispatchTouchEvent", {
+                "type": kind, "touchPoints": [] if x is None else [{"x": x, "y": 410}]
+            })
+            page.wait_for_timeout(60)
+        page.wait_for_function("document.querySelector('.track').scrollLeft > 100")
+        assert not get("dialog").is_visible()
+        rows.first.evaluate("e => e.scrollTo({left: 0, behavior: 'instant'})")
+    get(".open").first.focus()
+    for i in range(1, 11):
+        page.keyboard.press("ArrowRight")
+        expect(get(".open").nth(i)).to_be_focused()
+    page.wait_for_function("""() => {
+        const last = document.querySelector('.track').lastElementChild;
+        return last.getBoundingClientRect().right <=
+               last.parentElement.getBoundingClientRect().right + 1;
+    }""")
+    page.keyboard.press("ArrowDown")
+    expect(rows.nth(1).locator(":focus")).to_have_count(1)
+    get("#filter").fill("zzzzzz")
+    expect(rows).to_have_count(0)
+    get("#filter").fill("subtract")
+    expect(rows).to_have_count(1)
+    expect(get(".step").first).to_be_hidden()
+    get("[data-operation=subtract] .open").click()
+    get("#goal").select_option("aesthetic")
+    get("#check").select_option("control")
+    revision = get("#follow").input_value()
+    assert "aesthetic quality" in revision and "control" in revision
+    capture("revision")
+    get("#take").click()
+    manual(revision)
+    get("#filter").fill("")
+    expect(rows).to_have_count(11)
     get(".open").first.click()
     sample = "  e\u0301 · 中文 · 🌞\n\n **edited**  \n"
     get("#follow").fill(sample)
@@ -56,7 +99,10 @@ def exercise(browser, width, screenshots):
     expect(get(".open").first).to_be_focused()
     get("#deep").focus()
     page.keyboard.press("Enter")
-    get("#example").click()
+    expect(get("#example")).to_have_count(0)
+    expect(get("#brief")).to_be_empty()
+    expect(get("#copy")).to_be_disabled()
+    get("#brief").fill("Should we run a workshop online or in person this month?")
     preview = get("#preview")
     brief = get("#brief").input_value()
     assert "Council" in preview.input_value()

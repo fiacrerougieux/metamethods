@@ -8,7 +8,7 @@ Can an explicit thinking method change a decision, a creative choice or the evid
 
 | Tension | Decision and cost |
 |---|---|
-| The fastest actions appear only after someone builds a team. | Start on Quick actions. Keep the session builder one tab away. This risks hiding the richer workflow. Measure whether newcomers can find it. |
+| The fastest actions appear only after someone builds a team. | Start in the prompt library. Keep the session builder one tab away. This risks hiding the richer workflow. Measure whether newcomers can find it. |
 | One-click copy conflicts with reviewing the exact text first. | Separate the copy icon from the editable title. Default to supplied material or a search plan. The explicit search option changes only the action being edited. |
 | The master prompt requests ten routes and a search, even when a small edit or no change would be best. | Offer a short revision prompt and an optional operation, quality and check. Keep the master as a comparison arm. A combination can be grammatical yet useless. |
 | A fixed score can force precision and erase a rights objection. | Keep the original matrix in the archive. Allow missing weights and scores in a panel. Preserve unresolved obligations. |
@@ -20,7 +20,7 @@ The original seven actions remain available. Four additional shortcuts cover rev
 
 ## Information architecture
 
-1. **Quick actions** opens with a searchable collection. Copy the default instruction or open a focused editor. No brief is attached.
+1. **Prompt library** opens with a searchable row of quick actions followed by ten rows of revision operations. Copy the default instruction or open a focused editor. No brief is attached.
 2. **Deep thinking** starts with a shared brief and three questions. A Council collects different readings before synthesis. Dialectic fixes the order. Browse lets the user construct a Council or work solo. Wild cards are drawn locally and held until removed or redrawn. Moving to Dialectic requires resolving a draw.
 3. **Review and export** stays beside the builder on desktop and follows it on narrow screens. Inspect the assignment, limits and closest alternative. Add a revision, reading notes where available or a follow-up appendix. The edited preview is the export. Changed settings require resolving any stale edits.
 
@@ -43,7 +43,7 @@ These precedents inform design choices. They provide no direct evidence of Metam
 
 ## Roadmap and evaluation
 
-1. **Verify the handoff.** Test real browsers, phone copy and paste, zoom, keyboard navigation, Unicode download parity and denied permissions. Compare the same PV brief in Council and Dialectic. Look for a traceable dependency versus a changed starting rule or a justified refusal to reframe. Run §5B separately with retrieval disabled. Fail a claim of three independent replications. Try the combined export and verify that follow-ups wait for a key.
+1. **Verify the handoff.** Test real browsers, phone copy and paste, zoom, keyboard navigation, Unicode download parity and denied permissions. Compare the same brief in Council and Dialectic. Look for a traceable dependency versus a changed starting rule or a justified refusal to reframe. Run §5B separately with retrieval disabled. Fail a claim of three independent replications. Try the combined export and verify that follow-ups wait for a key.
 2. **Test usefulness before expanding.** Compare a user's ordinary follow-up, a chosen operation and quality, and the master prompt on writing, software and a research claim. Include the original. Preselect a check, fix the model and budget, randomise presentation and record ties, regressions, time and unsupported claims. For the Council substitution use §7 separately. A 05/08/55 versus 05/68/55 result applies only to that change. Report paired counts and avoid generalising the pilot thresholds.
 3. **Review gaps.** Prioritise evidence overlap, implied diagnoses and missing categories (86, 88, 89). The current examples concentrate on institutional decisions. Try a musical arrangement where a rest matters, a mathematical conjecture with a counterexample and a maintenance handover where practical knowledge resists a checklist. Seek practitioners' criticism before attaching traditions to prompts. Keep live participation and community authority outside simulated panels.
 4. **Make improvement reproducible.** Store versioned public fixtures, method revisions, negative cases and reviewer disagreements separately from private sessions. Recheck a changed verifier against unseen cases and human reasons. Benchmark selection only after simple baselines work. Reserve held-out tasks to detect optimisation for the rubric.
@@ -63,3 +63,12 @@ Headless Chromium 156.0.8078.4 with Playwright 1.64.0 passed at 320 and 1440 CSS
 Successful clipboard writes are still simulated in jsdom. Physical phone transfer, real clipboard paste, browser zoom, assistive technology and other engines remain open. Seeing the wait instruction does not establish that an assistant obeys it. No fresh host trials or human comparisons have been scored.
 
 The [Council rehearsal](pilot.md) uses three fictional decisions including a case where extra analysis could waste time. The automated comparison checks for accidental changes outside the second assignment. Case materials and the evaluator key stay outside the app. Keep the catalogue unchanged pending evidence.
+
+
+## Browse by genre · 21 December 2026
+
+The first interface hid 120 operations inside an optional session control. The library now groups those operations by their existing ten categories, with the eleven standalone actions in the first row. Each row scrolls independently. A partial card signals more content. The cost is that a card near the end can take several swipes to find. Search matches category names and card text. Arrow keys move between cards and rows. Deep thinking starts empty. The original example remains in the dated handover and historical test record.
+
+A standalone revision cannot assume a session's evidence rules. Its prompt asks for supplied material only and allows a search plan. The default asks what improvement means and compares against the original. The editor offers the 16 qualities and three checks without multiplying the visible cards. Settings apply to the open prompt only. The 1,920 pairings describe template coverage. No assistant response or human preference has been scored.
+
+The first narrow rendering crowded the heading with the artwork. Shrinking the illustration restored separation. A simulated touch test initially triggered a second document request through its own page reload. Resetting only the row preserves the single-request assertion. Regression checks cover unrelated rows moving, the final card being inaccessible, empty search results, loss of edits on a settings change and a blank brief allowing export.

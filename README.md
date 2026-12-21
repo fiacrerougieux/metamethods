@@ -12,9 +12,11 @@ GitHub Pages publishes the standalone app after each successful deployment from 
 
 To build locally with [Bun](https://bun.sh/) installed, run `bun run build` and open `dist/index.html` in a browser. The resulting file works on its own. For a local server, `bun run dev` builds once and serves at http://127.0.0.1:4173 using Python 3.
 
-- **Quick actions** — Copy a follow-up into an existing conversation, or open its title to edit. “Find what works” starts with a search plan. Request browsing explicitly in the preview.
-- **Deep thinking** — Try the PV example. Compare “What could derail this plan?” with “Are these really my only choices?” The first asks for a fragile dependency. The second asks whether to change the rule for starting the study.
-- **Revision** — Expand “Add a revision and a check”. Try Subtract with Structural quality and a negative case. Remove a step, then test a situation where the step might still be needed.
+- **Prompt library** — Scroll down through Quick actions and ten revision categories. Swipe sideways, use the row arrows or move between cards with the arrow keys. Search across all 131 cards. Open one to edit or use the copy icon for the default prompt.
+- **Quick actions** — “Find what works” starts with a search plan. Request browsing explicitly in the preview.
+- **Revision cards** — Choose from 120 operations. Open a card to set a quality and a check. The copy icon uses a general goal and a comparison with the original.
+- **Deep thinking** — Enter your own brief. Compare “What could derail this plan?” with “Are these really my only choices?” The first looks for a fragile dependency. The second asks whether the choice could be framed differently.
+- **Session revision** — Expand “Add a revision and a check”. Try Subtract with Structural quality and a negative case. Remove a step, then test a situation where the step might still be needed.
 
 The app keeps drafts in memory. Reloading can lose your work. A session download includes the brief. Anything copied goes to the system clipboard and anything pasted in another app is shared with that app. Reading guides open external sites. The app never runs an AI model or checks its answer.
 
