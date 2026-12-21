@@ -1,12 +1,16 @@
 # Metamethods
 
+[Open Metamethods](https://fiacrerougieux.github.io/metamethods/) · [Product decisions and roadmap](docs/product.md)
+
 *Methods for making things better. Including the methods themselves.*
 
 Build a Markdown prompt for an AI assistant in your browser. No account, API key, analytics or backend. This is a working prototype. Whether these methods help people make better decisions is an open question.
 
 ## Try it
 
-With [Bun](https://bun.sh/) installed, run `bun run build` and open [dist/index.html](dist/index.html) in a browser. The resulting file works on its own. For a local server, `bun run dev` builds once and serves at http://127.0.0.1:4173 using Python 3.
+GitHub Pages publishes the standalone app after each successful deployment from `main`.
+
+To build locally with [Bun](https://bun.sh/) installed, run `bun run build` and open `dist/index.html` in a browser. The resulting file works on its own. For a local server, `bun run dev` builds once and serves at http://127.0.0.1:4173 using Python 3.
 
 - **Quick actions** — Copy a follow-up into an existing conversation, or open its title to edit. “Find what works” starts with a search plan. Request browsing explicitly in the preview.
 - **Deep thinking** — Try the PV example. Compare “What could derail this plan?” with “Are these really my only choices?” The first asks for a fragile dependency. The second asks whether to change the rule for starting the study.
